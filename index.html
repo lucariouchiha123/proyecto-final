@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPuntos - Recicla y Gana</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>♻️ EcoPuntos</h1>
+            <p>Sube tus fotos de reciclaje y acumula recompensas</p>
+        </header>
+
+        <div class="score-board">
+            <span class="score-title">Tus Puntos Actuales</span>
+            <span class="score-value">{{ puntos }} PTS</span>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="upload-card">
+            <h3>Subir evidencia de reciclaje</h3>
+            <form action="/subir" method="POST" enctype="multipart/form-data">
+                <div class="file-drop-zone">
+                    <input type="file" name="foto" id="foto" accept="image/*" required>
+                    <label for="foto">📸 Haz clic aquí para seleccionar o tomar una foto</label>
+                </div>
+                <button type="submit" class="btn-submit">Validar Foto y Sumar Puntos</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
