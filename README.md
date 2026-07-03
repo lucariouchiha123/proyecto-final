@@ -1,1 +1,2 @@
 # proyecto-final
+#mi proyecto de graduacion: este proyecto va a tratar de solucionar el cambio climatico #mi idea es: crear una aplicacion de reciclaje donde las personas diariamente generan puntos por hacer acciones que ayuden al planeta como usar botes recliclables y mostrando evidencias de que lo hicieron y luego esos puntos que ganaron los pueden usar en giftcards de tiendas #metodo: creacion de pagina web
